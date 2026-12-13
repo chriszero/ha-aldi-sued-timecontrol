@@ -17,12 +17,15 @@ und stellt sie als Kalender und Sensoren in Home Assistant bereit.
 
 | Entität | Inhalt |
 |---|---|
-| `calendar.aldi_timecontrol_dienstplan` | ein Termin je Schicht (Ort und Pause in der Beschreibung) |
-| `sensor.aldi_timecontrol_nachster_dienstbeginn` | Beginn der nächsten Schicht, die noch nicht begonnen hat |
-| `sensor.aldi_timecontrol_dienstende` | Ende der laufenden, sonst der nächsten Schicht |
-| `sensor.aldi_timecontrol_datenstand` | „Stand“-Zeitpunkt aus TimeControl (Diagnose) |
-| `sensor.aldi_timecontrol_letzter_abruf` | wann Home Assistant zuletzt erfolgreich abgerufen hat (Diagnose) |
-| `button.aldi_timecontrol_jetzt_aktualisieren` | sofort neu anmelden und den Plan lesen |
+| `calendar.aldi_sud_timecontrol_dienstplan` | ein Termin je Schicht (Ort und Pause in der Beschreibung) |
+| `sensor.aldi_sud_timecontrol_nachster_dienstbeginn` | Beginn der nächsten Schicht, die noch nicht begonnen hat |
+| `sensor.aldi_sud_timecontrol_dienstende` | Ende der laufenden, sonst der nächsten Schicht |
+| `sensor.aldi_sud_timecontrol_datenstand` | „Stand“-Zeitpunkt aus TimeControl (Diagnose) |
+| `sensor.aldi_sud_timecontrol_letzter_abruf` | wann Home Assistant zuletzt erfolgreich abgerufen hat (Diagnose) |
+| `button.aldi_sud_timecontrol_jetzt_aktualisieren` | sofort neu anmelden und den Plan lesen |
+
+Die Entitäts-IDs entstehen aus dem Gerätenamen; bei Installationen vor v0.1.0 können sie noch
+`…aldi_timecontrol_…` heißen.
 
 ## Kalendertitel
 
@@ -117,7 +120,7 @@ python -m venv venv && venv/bin/pip install aiohttp && venv/bin/python scripts/t
 alias: evcc Abfahrt aus Dienstplan
 triggers:
   - trigger: state
-    entity_id: sensor.aldi_timecontrol_nachster_dienstbeginn
+    entity_id: sensor.aldi_sud_timecontrol_nachster_dienstbeginn
     not_to:
       - unknown
       - unavailable
