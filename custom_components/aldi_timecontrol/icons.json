@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "sensor": {
+      "next_shift_start": {
+        "default": "mdi:briefcase-clock"
+      },
+      "next_shift_end": {
+        "default": "mdi:briefcase-check"
+      },
+      "data_as_of": {
+        "default": "mdi:database-clock"
+      },
+      "last_fetch": {
+        "default": "mdi:cloud-download"
+      }
+    }
+  }
+}

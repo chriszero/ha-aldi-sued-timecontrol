@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ALDI SÜD TimeControl verbinden",
+        "description": "Mit denselben Zugangsdaten wie bei der aldiGO-Anmeldung. Home Assistant meldet sich damit selbst an und hält die Verbindung aufrecht.",
+        "data": {
+          "username": "E-Mail oder Personalnummer",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "aldiGO-Anmeldung erneuern",
+        "description": "Die Anmeldung für {username} wurde abgelehnt. Bitte das aktuelle Passwort eingeben.",
+        "data": {
+          "password": "Passwort"
+        }
+      },
+      "reconfigure": {
+        "title": "Zugangsdaten ändern",
+        "description": "Neue aldiGO-Zugangsdaten eingeben, z. B. nach einem Passwortwechsel. Es muss dasselbe Konto bleiben.",
+        "data": {
+          "username": "E-Mail oder Personalnummer",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Benutzername oder Passwort falsch.",
+      "two_factor": "aldiGO verlangt einen zweiten Faktor – automatische Anmeldung ist so nicht möglich.",
+      "login_incomplete": "Anmeldung durchgelaufen, aber aldiGO hat keine Sitzung geöffnet.",
+      "cannot_connect": "aldiGO oder TimeControl nicht erreichbar bzw. unerwartete Login-Seite (siehe Protokoll).",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Anmeldung erneuert.",
+      "wrong_account": "Das ist ein anderes Konto.",
+      "reconfigure_successful": "Zugangsdaten aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kalender-Optionen",
+        "data": {
+          "event_title": "Titel der Termine",
+          "include_notes": "Ganztägige Einträge anzeigen (Arbeitsfrei, Urlaub …)",
+          "update_times": "Abrufzeiten"
+        },
+        "data_description": {
+          "include_notes": "Achtung: ganztägige Termine lösen Kalender-Auslöser um 0:00 Uhr aus.",
+          "update_times": "Uhrzeiten, zu denen TimeControl abgefragt wird, z. B. „07:00, 14:00, 21:00“. Zusätzlich beim Start. Ist der Datenstand noch alt, wird bis zu 3× im Abstand von 30 Minuten nachgefragt.",
+          "event_title": "Platzhalter: {vorname}, {nachname}, {name} (aus aldiGO), {schicht} (Früh-/Mittags-/Spätschicht/Sonderzeit), {ort}, {beginn}, {ende}, {pause}. Standard: „{vorname} {schicht} · {ort}“."
+        }
+      }
+    },
+    "error": {
+      "invalid_times": "Bitte Uhrzeiten im Format HH:MM angeben, getrennt durch Komma."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Jetzt aktualisieren"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "name": "Dienstplan"
+      }
+    },
+    "sensor": {
+      "next_shift_start": {
+        "name": "Nächster Dienstbeginn"
+      },
+      "next_shift_end": {
+        "name": "Dienstende"
+      },
+      "data_as_of": {
+        "name": "Datenstand"
+      },
+      "last_fetch": {
+        "name": "Letzter Abruf"
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect ALDI SÜD TimeControl",
+        "description": "Use the same credentials as for the aldiGO sign-in. Home Assistant signs in by itself and keeps the session alive.",
+        "data": {
+          "username": "E-mail or employee number",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew aldiGO sign-in",
+        "description": "The sign-in for {username} was rejected. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "description": "Enter the new aldiGO credentials, e.g. after a password change. It must be the same account.",
+        "data": {
+          "username": "E-mail or employee number",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong username or password.",
+      "two_factor": "aldiGO asks for a second factor - automatic sign-in is not possible.",
+      "login_incomplete": "Sign-in ran through but aldiGO did not open a session.",
+      "cannot_connect": "aldiGO or TimeControl unreachable, or unexpected sign-in page (see log).",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Sign-in renewed.",
+      "wrong_account": "This is a different account.",
+      "reconfigure_successful": "Credentials updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Calendar options",
+        "data": {
+          "event_title": "Event title",
+          "include_notes": "Show all-day entries (day off, vacation …)",
+          "update_times": "Refresh times"
+        },
+        "data_description": {
+          "include_notes": "Note: all-day events fire calendar triggers at midnight.",
+          "update_times": "Times of day to read TimeControl, e.g. '07:00, 14:00, 21:00'. Also at startup. If the data is still old, it retries up to 3 times every 30 minutes.",
+          "event_title": "Placeholders: {vorname}/{nachname}/{name} (name from aldiGO), {schicht} (shift kind), {ort} (location), {beginn} (start), {ende} (end), {pause} (break)."
+        }
+      }
+    },
+    "error": {
+      "invalid_times": "Enter times as HH:MM, separated by commas."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Refresh now"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "name": "Schedule"
+      }
+    },
+    "sensor": {
+      "next_shift_start": {
+        "name": "Next shift start"
+      },
+      "next_shift_end": {
+        "name": "Shift end"
+      },
+      "data_as_of": {
+        "name": "Data as of"
+      },
+      "last_fetch": {
+        "name": "Last fetched"
+      }
+    }
+  }
+}

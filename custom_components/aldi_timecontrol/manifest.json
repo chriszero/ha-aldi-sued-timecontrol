@@ -1,0 +1,15 @@
+{
+  "domain": "aldi_timecontrol",
+  "name": "ALDI SÜD TimeControl",
+  "codeowners": [
+    "@chriszero"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/chriszero/ha-aldi-sued-timecontrol",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/chriszero/ha-aldi-sued-timecontrol/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

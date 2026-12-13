@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Calendar: shift schedule -->
+  <rect x="20" y="40" width="176" height="170" rx="22" fill="#ffffff" stroke="#0f5c56" stroke-width="10"/>
+  <path d="M20 62 a22 22 0 0 1 22 -22 h132 a22 22 0 0 1 22 22 v28 h-176 z" fill="#14897f"/>
+  <rect x="58" y="22" width="14" height="38" rx="7" fill="#0f5c56"/>
+  <rect x="144" y="22" width="14" height="38" rx="7" fill="#0f5c56"/>
+  <!-- shift bars: early / midday / late -->
+  <rect x="42" y="108" width="62" height="18" rx="9" fill="#2f9fe0"/>
+  <rect x="42" y="138" width="44" height="18" rx="9" fill="#f2c94c"/>
+  <rect x="42" y="168" width="54" height="18" rx="9" fill="#5cc96b"/>
+  <!-- Clock: working time -->
+  <circle cx="178" cy="180" r="62" fill="#0f5c56"/>
+  <circle cx="178" cy="180" r="50" fill="#ffffff"/>
+  <g stroke="#0f5c56" stroke-width="5" stroke-linecap="round">
+    <line x1="178" y1="138" x2="178" y2="146"/>
+    <line x1="220" y1="180" x2="212" y2="180"/>
+    <line x1="178" y1="222" x2="178" y2="214"/>
+    <line x1="136" y1="180" x2="144" y2="180"/>
+  </g>
+  <g stroke-linecap="round">
+    <line x1="178" y1="180" x2="178" y2="150" stroke="#14897f" stroke-width="9"/>
+    <line x1="178" y1="180" x2="200" y2="192" stroke="#0f5c56" stroke-width="9"/>
+  </g>
+  <circle cx="178" cy="180" r="7" fill="#0f5c56"/>
+</svg>
