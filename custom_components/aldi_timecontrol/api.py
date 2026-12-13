@@ -127,7 +127,11 @@ async def _request(
             text = await resp.text(errors="replace")
             return text, str(resp.url), resp.status, resp.headers.copy()
     except (aiohttp.ClientError, TimeoutError) as err:
-        raise TimeControlConnectionError(f"{method} {urlsplit(url).netloc}: {err}") from err
+        # aiohttp messages can contain the full URL incl. ?jwt=...: redact, and do not
+        # chain the original exception so tracebacks in the log cannot carry the token.
+        raise TimeControlConnectionError(
+            f"{method} {urlsplit(url).netloc}: {type(err).__name__}: {_redact(str(err))}"
+        ) from None
 
 
 async def _submit(session: aiohttp.ClientSession, page_url: str, form: HtmlForm) -> tuple[str, str]:

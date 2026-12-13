@@ -1,10 +1,16 @@
 {
   "domain": "aldi_timecontrol",
   "name": "ALDI SÜD TimeControl",
+  "categories": [
+    "productivity_information.calendars_todos"
+  ],
   "codeowners": [
     "@chriszero"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "dependencies": [],
   "documentation": "https://github.com/chriszero/ha-aldi-sued-timecontrol",
   "integration_type": "service",

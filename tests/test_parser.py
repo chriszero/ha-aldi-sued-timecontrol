@@ -86,3 +86,24 @@ def test_parse_forms_unescapes(parser):
     )
     form = parser.find_form(page, with_field="SAMLRequest")
     assert form.fields == {"SAMLRequest": "a+b"}
+
+
+def test_connection_error_redacts_token():
+    import asyncio
+    import importlib
+
+    import pytest as _pytest
+
+    aiohttp = _pytest.importorskip("aiohttp")
+    api = importlib.import_module("atc.api")
+    token = "eyJhbGciOiJIUzI1NiJ9." + "a" * 40 + ".sig"
+
+    async def run():
+        async with aiohttp.ClientSession() as session:
+            with _pytest.raises(api.TimeControlConnectionError) as exc:
+                await api._request(session, "GET", f"http://127.0.0.1:9/v1?jwt={token}")
+            return exc.value
+
+    err = asyncio.run(run())
+    assert token not in str(err)
+    assert err.__cause__ is None and err.__suppress_context__
