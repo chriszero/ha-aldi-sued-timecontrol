@@ -50,7 +50,7 @@
         },
         "data_description": {
           "include_notes": "Achtung: ganztägige Termine lösen Kalender-Auslöser um 0:00 Uhr aus.",
-          "update_times": "Uhrzeiten, zu denen TimeControl abgefragt wird, z. B. „07:00, 14:00, 21:00“. Zusätzlich beim Start. Ist der Datenstand noch alt, wird bis zu 3× im Abstand von 30 Minuten nachgefragt.",
+          "update_times": "Uhrzeiten, zu denen TimeControl abgefragt wird, z. B. „07:15, 18:15“. Zusätzlich beim Start. Ist der Datenstand noch alt, wird bis zu 3× im Abstand von 30 Minuten nachgefragt.",
           "event_title": "Platzhalter: {vorname}, {nachname}, {name} (aus aldiGO), {schicht} (Früh-/Mittags-/Spätschicht/Sonderzeit), {ort}, {beginn}, {ende}, {pause}. Standard: „{vorname} {schicht} · {ort}“."
         }
       }

@@ -96,17 +96,36 @@ def _jar_summary(session: aiohttp.ClientSession) -> list[str]:
     return [f"{c.key}@{c['domain'] or '-'}{c['path']}" for c in session.cookie_jar]
 
 
-AUTO_SUBMIT_RE = re.compile(r"\.submit\(\)|onload=[\"'][^\"']*submit", re.I)
+AUTO_SUBMIT_RE = re.compile(r"submit\s*\(|onload=[\"'][^\"']*submit", re.I)
+SCRIPT_SRC_RE = re.compile(r"<script[^>]*\bsrc=[\"']?([^\"'\s>]+)", re.I)
 
 
-def _auto_submit_form(page: str) -> HtmlForm | None:
-    """A form that the page submits by itself (only hidden fields + submit script)."""
-    if not AUTO_SUBMIT_RE.search(page):
+def _auto_submit_form(page: str, *, relaxed: bool = False) -> HtmlForm | None:
+    """A form that the page submits by itself: only hidden fields, no user input.
+
+    Strict: the page must also contain a submit script. Relaxed (used after the
+    SAML hand-off, where aldiGO only answers with hop pages): a form made of hidden
+    fields alone is enough. aldiGO's "Redirecting..." page may submit it from an
+    external script or with requestSubmit(), which no regex can rely on.
+    """
+    if not relaxed and not AUTO_SUBMIT_RE.search(page):
         return None
     for form in parse_forms(page):
         if form.fields and all(t == "hidden" for t in form.field_types.values()):
             return form
     return None
+
+
+def _page_shape(page: str) -> str:
+    """Structure of a page for debug logs: forms and field names/types, no values."""
+    forms = [
+        f"{form.method.upper()} {urlsplit(form.action).path or '(self)'} "
+        + str({name: form.field_types.get(name, "?") for name in form.fields})
+        for form in parse_forms(page)
+    ]
+    scripts = [urlsplit(src).path for src in SCRIPT_SRC_RE.findall(page)]
+    inline = len(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", page, re.I))
+    return f"forms={forms} script_src={scripts} inline_scripts={inline}"
 
 
 def _page_redirects(page: str, url: str) -> list[str]:
@@ -229,6 +248,7 @@ class TimeControlClient:
             #    self-submitting forms (e.g. jwt -> /auth/jwt/sso) and redirects;
             #    play them like a browser until no further hop is left.
             next_form: HtmlForm | None = saml_response
+            last_hop = "saml"
             for hop in range(6):
                 if next_form is not None:
                     target = urljoin(url, next_form.action or url)
@@ -254,18 +274,27 @@ class TimeControlClient:
                     page_title(page),
                     _cookie_names(headers),
                 )
-                next_form = _auto_submit_form(page)
+                last_hop = f"{urlsplit(url).path} HTTP {status} {page_title(page)!r}"
+                next_form = _auto_submit_form(page, relaxed=True)
+                if next_form is None:
+                    _LOGGER.debug("hop %s page: %s", hop, _page_shape(page))
             _LOGGER.debug("cookie jar: %s", _jar_summary(session))
 
             # 4. The Time Control plugin forwards to TCMApp with a signed token.
-            _, _, status, headers = await _request(
+            fwd_page, _, status, headers = await _request(
                 session, "GET", ALDIGO_FORWARD_URL, allow_redirects=False
             )
             location = headers.get("Location", "")
             token = extract_token(location)
             if not token:
+                _LOGGER.debug(
+                    "forward: HTTP %s location=%s body=%s",
+                    status,
+                    urlsplit(location).netloc + urlsplit(location).path if location else "-",
+                    _redact(" ".join(fwd_page.split())[:300]),
+                )
                 raise TimeControlAuthError(
-                    f"aldiGO session was not accepted (HTTP {status})"
+                    f"aldiGO session was not accepted (HTTP {status}; last page: {last_hop})"
                 )
             self.base_url = base_url_from_link(location)
             _LOGGER.debug("aldiGO login succeeded")

@@ -26,3 +26,8 @@ class TimeControlEntity(CoordinatorEntity[TimeControlCoordinator]):
             model="TimeControl (aldiGO)",
             entry_type=DeviceEntryType.SERVICE,
         )
+
+    @property
+    def available(self) -> bool:
+        """A failed refresh does not invalidate the plan already read: keep showing it."""
+        return self.coordinator.data is not None

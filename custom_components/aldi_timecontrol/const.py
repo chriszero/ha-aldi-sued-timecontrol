@@ -17,9 +17,9 @@ ALDIGO_SAML_START_URL = (
     "?deployedSlug=aldisued&returnURL=https%3A%2F%2Faldigo.aldi-sued.de%2F&platform=web"
 )
 
-# TimeControl publishes new plans several times a day (about 07:00, 14:00 and 21:00).
+# TimeControl publishes new plans at about 01:00, 07:00 and 18:00 (seen in the "Stand").
 CONF_UPDATE_TIMES = "update_times"
-DEFAULT_UPDATE_TIMES = "07:00, 14:00, 21:00"
+DEFAULT_UPDATE_TIMES = "07:15, 18:15"
 # If a scheduled read fails or still shows the old data, try again this often.
 RETRY_DELAY = timedelta(minutes=30)
 MAX_RETRIES = 3

@@ -107,3 +107,12 @@ def test_connection_error_redacts_token():
     err = asyncio.run(run())
     assert token not in str(err)
     assert err.__cause__ is None and err.__suppress_context__
+
+
+def test_duplicate_day_listed_once(parser, schedule_html):
+    start = schedule_html.index('<div class="tab">')
+    end = schedule_html.index('<div class="tab">', start + 1)
+    doubled = schedule_html[:end] + schedule_html[start:end] + schedule_html[end:]
+    s = parser.parse_schedule(doubled, TZ)
+    assert len(s.shifts) == 5
+    assert len([x for x in s.shifts if x.start.day == 14]) == 1

@@ -60,8 +60,8 @@ Die Integration meldet sich mit deinen aldiGO-Zugangsdaten so an, wie es der Bro
 aldiGO → SAP Cloud Identity (Benutzername, dann Passwort) → SAML-Antwort zurück an aldiGO →
 aldiGO-Sitzung → Time-Control-Plugin → TimeControl (`…execute-api.eu-central-1.amazonaws.com/prod/v1`).
 
-TimeControl veröffentlicht neue Pläne mehrmals täglich (etwa 07:00, 14:00 und 21:00). Die Integration
-meldet sich deshalb nur zu festen Zeiten an und liest den Plan: standardmäßig **07:00, 14:00 und 21:00**
+TimeControl veröffentlicht neue Pläne etwa um 01:00, 07:00 und 18:00 (siehe Sensor „Datenstand“). Die Integration
+meldet sich deshalb nur zu festen Zeiten an und liest den Plan: standardmäßig **07:15 und 18:15**
 sowie beim Start von Home Assistant (einstellbar unter *Konfigurieren*). Zeigt TimeControl dann noch
 den alten Datenstand oder schlägt der Abruf fehl, wird bis zu 3× im Abstand von 30 Minuten nachgefragt.
 Der zuletzt gelesene Plan wird gespeichert, damit Kalender und Sensoren auch nach einem Neustart ohne

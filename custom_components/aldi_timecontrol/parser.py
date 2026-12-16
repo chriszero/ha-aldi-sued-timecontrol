@@ -244,7 +244,16 @@ def parse_schedule(page: str, tz: tzinfo) -> Schedule:
     if not schedule.days:
         raise ParseError("no days found on TimeControl page")
 
-    schedule.shifts.sort(key=lambda s: s.start)
+    # TimeControl can list a day twice (e.g. today); keep each shift once.
+    unique: dict[tuple, Shift] = {}
+    for shift in schedule.shifts:
+        unique.setdefault((shift.start, shift.end, shift.location), shift)
+    schedule.shifts = sorted(unique.values(), key=lambda s: s.start)
+    seen_notes: set[tuple] = set()
+    schedule.notes = [
+        n for n in schedule.notes
+        if (k := (n.day, n.text)) not in seen_notes and not seen_notes.add(k)
+    ]
     return schedule
 
 

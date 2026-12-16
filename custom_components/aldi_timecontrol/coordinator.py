@@ -104,9 +104,14 @@ class TimeControlCoordinator(DataUpdateCoordinator[Schedule]):
         await self._async_refresh_and_check()
 
     async def async_refresh_now(self) -> None:
-        """Manual refresh (button): read once now, no automatic retries."""
+        """Manual refresh (button): read once now, no automatic retries.
+
+        A deliberate press is allowed to log in even during the pause after a
+        failed login (the pause only throttles automatic attempts).
+        """
         self._cancel_retry()
         self._retries_left = 0
+        self._next_login = 0.0
         await self.async_refresh()
 
     async def _async_retry(self, _now: datetime) -> None:

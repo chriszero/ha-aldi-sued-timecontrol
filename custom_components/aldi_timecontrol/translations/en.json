@@ -50,7 +50,7 @@
         },
         "data_description": {
           "include_notes": "Note: all-day events fire calendar triggers at midnight.",
-          "update_times": "Times of day to read TimeControl, e.g. '07:00, 14:00, 21:00'. Also at startup. If the data is still old, it retries up to 3 times every 30 minutes.",
+          "update_times": "Times of day to read TimeControl, e.g. '07:15, 18:15'. Also at startup. If the data is still old, it retries up to 3 times every 30 minutes.",
           "event_title": "Placeholders: {vorname}/{nachname}/{name} (name from aldiGO), {schicht} (shift kind), {ort} (location), {beginn} (start), {ende} (end), {pause} (break)."
         }
       }
