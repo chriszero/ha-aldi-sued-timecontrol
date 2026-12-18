@@ -2,14 +2,47 @@
 
 from __future__ import annotations
 
-from homeassistant.const import Platform
+import logging
+
+from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN, STORAGE_VERSION
 from .coordinator import TimeControlConfigEntry, TimeControlCoordinator
 
+_LOGGER = logging.getLogger(__name__)
+
 PLATFORMS: list[Platform] = [Platform.BUTTON, Platform.CALENDAR, Platform.SENSOR]
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: TimeControlConfigEntry) -> bool:
+    """Migrate old config entries.
+
+    Version 1 (early test builds) stored a pasted TimeControl link instead of the
+    aldiGO credentials. Keep the credentials if present, drop the old keys; without
+    credentials the entry cannot log in and has to be set up again.
+    """
+    if entry.version > 2:
+        _LOGGER.error(
+            "Config entry version %s is newer than this integration supports; "
+            "please update ALDI SÜD TimeControl",
+            entry.version,
+        )
+        return False
+    if entry.version == 1:
+        data = {
+            key: entry.data[key] for key in (CONF_USERNAME, CONF_PASSWORD) if key in entry.data
+        }
+        if len(data) != 2:
+            _LOGGER.error(
+                "This ALDI SÜD TimeControl entry is from an early test version without "
+                "aldiGO credentials; please remove it and add the integration again"
+            )
+            return False
+        hass.config_entries.async_update_entry(entry, data=data, version=2)
+        _LOGGER.debug("Migrated config entry to version 2")
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: TimeControlConfigEntry) -> bool:
