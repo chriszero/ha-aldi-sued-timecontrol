@@ -86,7 +86,7 @@ Sonnenaufgang (Früh), Sonne (Mittag), Mond (Spät) oder Schule (Sonderzeit).
 
 [![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=chriszero&repository=ha-aldi-sued-timecontrol&category=integration)
 
-1. Link oben öffnen (oder im Marketplace das Repository `chriszero/ha-aldi-sued-timecontrol` als Integration hinzufügen).
+1. Im Marketplace nach „ALDI SÜD TimeControl“ suchen (oder den Link oben öffnen).
 2. „ALDI SÜD TimeControl“ herunterladen und Home Assistant neu starten.
 
 ### Manuell
